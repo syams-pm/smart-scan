@@ -147,8 +147,6 @@
   </noscript>
 
   <!-- ==================== INPUT FILE TERSEMBUNYI ==================== -->
-  <!-- Kamera Native HP: aman di preview iframe maupun hosting HTTPS -->
-  <input id="inputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
   <!-- Unggah Galeri Multi-Foto -->
   <input id="inputGallery" type="file" accept="image/*" multiple class="hidden" />
 
@@ -288,19 +286,8 @@
         </p>
       </div>
 
-      <!-- 3 Tombol Input Utama Besar -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-        <!-- Kamera HP Native -->
-        <button type="button" id="btnCameraNative" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm hover:shadow-md transition-all flex sm:flex-col items-center sm:items-start gap-4 sm:gap-3">
-          <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          </div>
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Kamera HP</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Buka kamera native perangkat dengan kualitas penuh &amp; paling stabil.</p>
-          </div>
-        </button>
-
+      <!-- 2 Tombol Input Utama Besar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <!-- Unggah Galeri -->
         <button type="button" id="btnGallery" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex sm:flex-col items-center sm:items-start gap-4 sm:gap-3">
           <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
@@ -528,9 +515,9 @@
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Kelola urutan halaman lalu ekspor ke PDF atau JPG</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btnAddCamera" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>Kamera</span>
+          <button type="button" id="btnAddLiveCamera" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Live Kamera</span>
           </button>
           <button type="button" id="btnAddGallery" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -642,8 +629,8 @@
           <h4 class="text-lg font-extrabold text-white">Live Kamera Tidak Tersedia</h4>
           <p id="liveCamFallbackMsg" class="text-xs sm:text-sm text-slate-300 mt-1">Browser membatasi akses kamera langsung (biasanya karena izin ditolak atau bukan HTTPS).</p>
         </div>
-        <button type="button" id="btnFallbackNativeCam" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold shadow-lg transition-colors">
-          Buka Kamera HP Native
+        <button type="button" id="btnFallbackGallery" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-lg transition-colors">
+          Unggah dari Galeri
         </button>
       </div>
     </div>
@@ -815,7 +802,6 @@
       const $ = (id) => document.getElementById(id);
 
       const els = {
-        inputCamera: $('inputCamera'),
         inputGallery: $('inputGallery'),
         btnLogoHome: $('btnLogoHome'),
         btnThemeToggle: $('btnThemeToggle'),
@@ -838,7 +824,6 @@
         existingPagesCount: $('existingPagesCount'),
         btnJumpToPages: $('btnJumpToPages'),
 
-        btnCameraNative: $('btnCameraNative'),
         btnGallery: $('btnGallery'),
         btnLiveCamera: $('btnLiveCamera'),
         dropZone: $('dropZone'),
@@ -874,7 +859,7 @@
         btnSavePage: $('btnSavePage'),
         btnSavePageText: $('btnSavePageText'),
 
-        btnAddCamera: $('btnAddCamera'),
+        btnAddLiveCamera: $('btnAddLiveCamera'),
         btnAddGallery: $('btnAddGallery'),
         btnClearAllPages: $('btnClearAllPages'),
         pagesEmptyState: $('pagesEmptyState'),
@@ -895,7 +880,7 @@
         liveOverlayCanvas: $('liveOverlayCanvas'),
         liveCamFallback: $('liveCamFallback'),
         liveCamFallbackMsg: $('liveCamFallbackMsg'),
-        btnFallbackNativeCam: $('btnFallbackNativeCam'),
+        btnFallbackGallery: $('btnFallbackGallery'),
         btnSwitchCam: $('btnSwitchCam'),
         btnCaptureLive: $('btnCaptureLive'),
 
@@ -1545,7 +1530,7 @@
         els.liveCamStatusText.textContent = 'Membuka kamera...';
 
         if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
-          showLiveCameraFallback('Browser atau lingkungan ini tidak mengizinkan Live Kamera (membutuhkan HTTPS). Silakan gunakan tombol Kamera HP Native.');
+          showLiveCameraFallback('Browser atau lingkungan ini tidak mengizinkan Live Kamera (membutuhkan HTTPS). Silakan gunakan Unggah Galeri.');
           return;
         }
 
@@ -1566,7 +1551,7 @@
         } catch (err) {
           let msg = 'Izin kamera tidak tersedia atau sedang dipakai aplikasi lain.';
           if (err && err.name === 'NotAllowedError') {
-            msg = 'Izin kamera ditolak oleh browser. Anda tetap bisa memotret dengan Kamera HP Native.';
+            msg = 'Izin kamera ditolak oleh browser. Silakan izinkan akses kamera atau gunakan Unggah Galeri.';
           } else if (err && err.name === 'NotFoundError') {
             msg = 'Perangkat kamera tidak ditemukan di perangkat ini.';
           }
@@ -1577,7 +1562,7 @@
       function showLiveCameraFallback(message) {
         els.liveCamFallbackMsg.textContent = message;
         els.liveCamFallback.classList.remove('hidden');
-        els.liveCamStatusText.textContent = 'Fallback ke Kamera HP Native tersedia';
+        els.liveCamStatusText.textContent = 'Gunakan Unggah Galeri sebagai alternatif';
       }
 
       function startLiveDetectionLoop() {
@@ -3403,17 +3388,12 @@
         });
 
         // Input File Tersembunyi
-        els.inputCamera.addEventListener('change', (e) => {
-          handleIncomingFiles(e.target.files);
-          e.target.value = '';
-        });
         els.inputGallery.addEventListener('change', (e) => {
           handleIncomingFiles(e.target.files);
           e.target.value = '';
         });
 
         // Tombol Langkah 1
-        els.btnCameraNative.addEventListener('click', () => els.inputCamera.click());
         els.btnGallery.addEventListener('click', () => els.inputGallery.click());
         els.btnLiveCamera.addEventListener('click', openLiveCameraModal);
         els.btnJumpToPages.addEventListener('click', () => goToStep(4));
@@ -3534,7 +3514,7 @@
         els.btnSavePage.addEventListener('click', saveCurrentPage);
 
         // Kontrol Daftar Halaman & Ekspor (Langkah 4)
-        els.btnAddCamera.addEventListener('click', () => els.inputCamera.click());
+        els.btnAddLiveCamera.addEventListener('click', openLiveCameraModal);
         els.btnAddGallery.addEventListener('click', () => els.inputGallery.click());
         els.btnClearAllPages.addEventListener('click', () => {
           showConfirmModal(
@@ -3575,9 +3555,9 @@
 
         // Live Kamera Modal
         els.btnCloseLiveCam.addEventListener('click', closeLiveCameraModal);
-        els.btnFallbackNativeCam.addEventListener('click', () => {
+        els.btnFallbackGallery.addEventListener('click', () => {
           closeLiveCameraModal();
-          els.inputCamera.click();
+          els.inputGallery.click();
         });
         els.btnSwitchCam.addEventListener('click', () => {
           state.liveCam.facingMode = state.liveCam.facingMode === 'environment' ? 'user' : 'environment';
